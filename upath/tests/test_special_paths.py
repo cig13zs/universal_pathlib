@@ -65,10 +65,6 @@ KNOWN_ISSUES = {
         "candidate bug: webdav uris keep a leading '/' in .path and .name"
         " and differ from the equivalent joined path"
     ),
-    "github-uri-trailing-slash": (
-        "candidate bug: github uris keep a trailing '/' in .path"
-        " and differ from the equivalent joined path"
-    ),
     "github-dot": "candidate bug: GitHubPath.path collapses '.' while str() keeps it",
     "cloud-empty-parts": (
         "candidate bug: .parts drops empty segments on bucket-anchored"
@@ -272,13 +268,7 @@ def test_trailing_slash(protocol):
             protocol,
             pth,
             marks=(
-                [_xfail("webdav-uri-leading-slash")]
-                if protocol == "webdav"
-                else (
-                    [_xfail("github-uri-trailing-slash")]
-                    if protocol == "github" and pth.endswith("/")
-                    else []
-                )
+                [_xfail("webdav-uri-leading-slash")] if protocol == "webdav" else []
             ),
         )
         for protocol in sorted(FSSPEC)

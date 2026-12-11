@@ -212,10 +212,21 @@ def _fix_xrootd_file_system(x: str) -> str:
     )
 
 
+def _fix_github_file_system(x: str) -> str:
+    # strip trailing slashes from "github://org:repo@sha/a/" like from joined
+    # paths, so that both spell the same path
+    return re.sub(
+        r'return opts\["path"\]\.lstrip\("/"\)',
+        'return opts["path"].strip("/")',
+        x,
+    )
+
+
 FIX_SOURCE = {
     "AbstractFileSystem": _fix_abstract_file_system,
     "AzureBlobFileSystem": _fix_azure_blob_file_system,
     "DataFileSystem": _fix_data_file_system,
+    "GithubFileSystem": _fix_github_file_system,
     "MemFS": _fix_memfs_file_system,
     "MemoryFileSystem": _fix_memory_file_system,
     "OSSFileSystem": _fix_oss_file_system,

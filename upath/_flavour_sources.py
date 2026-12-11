@@ -575,7 +575,7 @@ class GithubFileSystemFlavour(AbstractFileSystemFlavour):
         opts = infer_storage_options(path)
         if "username" not in opts:
             return super()._strip_protocol(path)
-        return opts["path"].lstrip("/")
+        return opts["path"].strip("/")
 
     @staticmethod
     def _get_kwargs_from_urls(path):
